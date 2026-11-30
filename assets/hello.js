@@ -41,7 +41,8 @@
     console.log(
       "%cI see you poking under the hood. Respect.\n" +
       "This site is hand-written HTML, CSS and a little vanilla JS. No framework, no build step.\n\n" +
-      "I'm Resly, a Senior Design Engineer at Blibli (Vue 3 · Playwright · web performance · visual regression).",
+      "I'm Resly, a Senior Design Engineer at Blibli (Vue 3 · Playwright · web performance · visual regression).\n" +
+      "And yes, I'm at home in Chromium: the very DevTools you have open right now are part of my toolbox.",
       dim
     );
     console.log("%c→ source:   https://github.com/reslys/reslys.github.io\n→ linkedin: https://www.linkedin.com/in/reslys\n→ email:    reslysuniar@gmail.com", dim);
