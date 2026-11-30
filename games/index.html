@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids' Games — reslys.com</title>
+<meta name="description" content="Games made for my son: counting, reading, and fish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .games-head h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.1; margin: 6px 0 12px; letter-spacing: -.02em; }
+  .games-head h1 span { color: var(--teal); }
+  .games-head p { color: var(--fg-dim); margin: 0; max-width: 620px; }
+  .game {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); margin-top: 32px;
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--panel);
+    color: var(--fg); border-bottom: 1px solid var(--border); transition: border-color .2s, transform .2s;
+  }
+  .game:hover { border-color: var(--teal-2); border-bottom-style: solid; transform: translateY(-3px); color: var(--fg); }
+  .game .art { background: linear-gradient(180deg, #1f6f8b, #0b3550); min-height: 220px; position: relative; }
+  .game .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .game .info { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .game h2 { font-family: "Baloo 2", system-ui, sans-serif; font-weight: 800; font-size: 30px; margin: 0; line-height: 1; }
+  .game .info p { margin: 0; color: var(--fg-dim); }
+  .game .play { margin-top: auto; align-self: flex-start; }
+  .swim { animation: swimx 9s linear infinite; }
+  .swim.b { animation-duration: 13s; animation-delay: -4s; }
+  .swim.c { animation-duration: 11s; animation-delay: -8s; }
+  @keyframes swimx { from { transform: translateX(-80px); } to { transform: translateX(520px); } }
+  @media (max-width: 680px) { .game { grid-template-columns: minmax(0, 1fr); } .game .art { min-height: 170px; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="../index.html">~/reslys<span class="cursor"></span></a>
+  <ul>
+    <li><a href="../index.html">home</a></li>
+    <li><a href="../blog/index.html">blog</a></li>
+    <li><a href="../arduino/index.html">arduino-lab</a></li>
+    <li><a href="index.html" aria-current="page">games</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <header class="games-head">
+    <p class="c-muted" style="margin:0">$ ls ~/games</p>
+    <h1>Kids' <span>Games</span></h1>
+    <p>Little games for my son. Each one is built around something he's learning right now, and every correct answer earns a reward.</p>
+  </header>
+
+  <a class="game" href="akuarium/index.html">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 440 220" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="186" width="440" height="34" fill="#e9c98f" opacity=".9"/>
+        <path d="M60 190 Q50 150 66 120 Q78 92 64 70" stroke="#4fb286" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M380 190 Q392 160 378 132" stroke="#4fb286" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <g class="swim"><g transform="translate(0,60)"><polygon points="8,14 0,4 0,24" fill="#ff8a5c"/><ellipse cx="22" cy="14" rx="15" ry="10" fill="#ff8a5c"/><circle cx="30" cy="11" r="3" fill="#fff"/><circle cx="31" cy="11" r="1.6" fill="#0b2a3c"/></g></g>
+        <g class="swim b"><g transform="translate(0,110) scale(1.4)"><polygon points="8,14 0,4 0,24" fill="#ffd166"/><ellipse cx="22" cy="14" rx="15" ry="10" fill="#ffd166"/><circle cx="30" cy="11" r="3" fill="#fff"/><circle cx="31" cy="11" r="1.6" fill="#0b2a3c"/></g></g>
+        <g class="swim c"><g transform="translate(0,150)"><polygon points="8,14 0,4 0,24" fill="#f27ab0"/><ellipse cx="22" cy="14" rx="15" ry="10" fill="#f27ab0"/><circle cx="30" cy="11" r="3" fill="#fff"/><circle cx="31" cy="11" r="1.6" fill="#0b2a3c"/></g></g>
+        <text x="220" y="62" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="40" fill="#ffd166">3 + 2 = ?</text>
+      </svg>
+    </div>
+    <div class="info">
+      <h2>Akuarium Ceria</h2>
+      <p>A counting and reading game in Bahasa Indonesia. Solve sums with fish, build words from syllables, and every right answer adds a new fish to the tank.</p>
+      <div class="tags"><span class="tag">berhitung</span><span class="tag">membaca</span><span class="tag">ages 4–7</span></div>
+      <span class="btn play">Main sekarang →</span>
+    </div>
+  </a>
+</main>
+
+<footer class="site">© <span id="yr"></span> Resly Suniar · <a href="../index.html">home</a></footer>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>

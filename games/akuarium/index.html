@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Akuarium Ceria: game berhitung dan membaca bersama ikan.">
+<style>*{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.back{align-self:flex-start;display:inline-block;font:800 .95rem "Nunito",system-ui,sans-serif;color:#eef9fb;text-decoration:none;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px}
+.back:hover{background:rgba(255,255,255,.22)}</style>
+<title>Akuarium Ceria</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;800&display=swap">
+</head>
+<body>
+<style>
+/* Layout: one column "tank" — question above, big answer buttons, the growing aquarium at the bottom. Single underwater look by choice. */
+:root{
+  --deep:#0b3550;
+  --water:#1f6f8b;
+  --shallow:#7cc6d6;
+  --foam:#eef9fb;
+  --coral:#ff8a5c;
+  --sun:#ffd166;
+  --kelp:#4fb286;
+  --ink:#0b2a3c;
+  --display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Nunito", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+html,body{min-height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--water) 0%,var(--deep) 100%);
+  background-color:var(--deep);
+  color:var(--foam);
+  font-family:var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:16px 24px;
+}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:800;font-size:1.9rem;margin:0;line-height:1;text-wrap:balance}
+h1 small{display:block;font-family:var(--body);font-size:.8rem;font-weight:600;color:var(--shallow);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.stars{font-family:var(--display);font-weight:700;font-size:1.1rem;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.stars svg{width:20px;height:20px}
+
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.levels button{
+  font:700 .95rem var(--body);color:var(--foam);background:rgba(255,255,255,.1);
+  border:2px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 12px;cursor:pointer;
+}
+.levels button[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+
+.card{background:var(--foam);color:var(--ink);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.progress{display:flex;gap:6px;justify-content:center}
+.progress span{width:14px;height:14px;border-radius:50%;background:#cfe6ec}
+.progress span.done{background:var(--kelp)}
+.progress span.now{background:var(--sun);outline:3px solid #f4b93f}
+
+.story{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;min-height:110px}
+.group{display:flex;flex-wrap:wrap;gap:4px;max-width:220px;justify-content:center;background:#d9f0f5;border-radius:16px;padding:8px}
+.group svg{width:40px;height:28px}
+.group .gone{opacity:.28}
+.group .gone + .x{}
+.qbox{font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--coral);background:#fff3d6;border:4px dashed var(--coral);border-radius:16px;min-width:64px;min-height:64px;display:flex;align-items:center;justify-content:center}
+.op{font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--water)}
+.equation{font-family:var(--display);font-weight:800;font-size:3rem;text-align:center;line-height:1;font-variant-numeric:tabular-nums}
+.equation .q{display:inline-block;min-width:1.2em;border-bottom:5px dashed var(--coral);color:var(--coral)}
+.hint{text-align:center;font-weight:800;min-height:1.4em;margin:0;color:var(--water)}
+.hint.oops{color:#c4572c}
+
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.answers button{
+  font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--ink);
+  background:var(--sun);border:none;border-radius:20px;padding:10px 0;cursor:pointer;
+  box-shadow:0 6px 0 #d9a53a;transition:transform .08s;
+}
+.answers button:active{transform:translateY(4px);box-shadow:0 2px 0 #d9a53a}
+.answers button.tried{background:#e8eef0;box-shadow:0 6px 0 #c9d3d6;color:#8aa0a8}
+.answers button.right{background:var(--kelp);color:#fff;box-shadow:0 6px 0 #37875f}
+.answers button:focus-visible,.levels button:focus-visible,.tool:focus-visible,.big:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.stack{display:flex;flex-direction:column;gap:16px}
+.voice-note{margin:0;background:#fff3d6;color:var(--ink);border-radius:16px;padding:12px 14px;font-weight:700;font-size:.9rem;line-height:1.45}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.1);padding:5px;border-radius:18px}
+.mode{font:800 1.15rem var(--display);color:var(--foam);background:transparent;border:none;border-radius:14px;padding:10px;cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--foam);color:var(--ink)}
+.rbody{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.pic{font-size:5.5rem;line-height:1.1;text-align:center}
+.slots{display:flex;gap:10px;justify-content:center}
+.slot{min-width:96px;height:76px;border:4px dashed var(--coral);border-radius:18px;background:#fff3d6;display:flex;align-items:center;justify-content:center;font:800 2.4rem var(--display);color:var(--ink)}
+.slot.ok{border-style:solid;border-color:var(--kelp);background:#dff3e8;color:#2f8a5f}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile,.syl{font:800 2.2rem var(--display);color:var(--ink);background:var(--sun);border:none;border-radius:18px;padding:8px 0;cursor:pointer;box-shadow:0 6px 0 #d9a53a}
+.tile.used{opacity:.35}
+.word{display:flex;justify-content:center;align-items:center;gap:8px}
+.syl{padding:6px 20px;font-size:3rem}
+.dash{font:800 2.5rem var(--display);color:var(--water)}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.picbtn{font-size:3.6rem;line-height:1;background:#d9f0f5;border:4px solid transparent;border-radius:20px;padding:12px 0;cursor:pointer}
+.picbtn.right{border-color:var(--kelp);background:#dff3e8}
+.picbtn.tried{opacity:.4}
+.mode:focus-visible,.tile:focus-visible,.syl:focus-visible,.picbtn:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+@media (max-width:420px){ .tiles{grid-template-columns:repeat(2,1fr)} .slot{min-width:84px} }
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tool{font:800 .95rem var(--body);background:#d9f0f5;color:var(--ink);border:none;border-radius:12px;padding:8px 14px;cursor:pointer}
+
+.tank{position:relative;height:150px;border-radius:24px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(124,198,214,.35),rgba(11,53,80,.6));
+  border:3px solid rgba(255,255,255,.25)}
+.tank .label{position:absolute;left:12px;top:8px;font-weight:800;font-size:.85rem;color:var(--foam);z-index:2}
+.tank .sand{position:absolute;inset:auto 0 0 0;height:22px;background:#e9c98f;opacity:.85}
+.tank .swimmer{position:absolute;width:42px;height:30px;animation:swim linear infinite}
+@keyframes swim{from{transform:translateX(-60px)}to{transform:translateX(720px)}}
+.tank .swimmer.rev{animation-name:swimrev}
+@keyframes swimrev{from{transform:translateX(720px) scaleX(-1)}to{transform:translateX(-60px) scaleX(-1)}}
+
+.done-card{text-align:center;align-items:center}
+.done-card h2{font-family:var(--display);font-weight:800;font-size:2rem;margin:0;color:var(--water)}
+.move{background:#fff3d6;border-radius:18px;padding:14px;font-weight:800;font-size:1.15rem;color:var(--ink);max-width:420px}
+.move b{display:block;font-family:var(--display);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:#c4572c;margin-bottom:4px}
+.big{font:800 1.2rem var(--display);background:var(--coral);color:#fff;border:none;border-radius:18px;padding:12px 26px;cursor:pointer;box-shadow:0 6px 0 #d4643a}
+.note{font-size:.8rem;color:var(--shallow);text-align:center;margin:0}
+
+@media (max-width:420px){
+  .equation{font-size:2.4rem}
+  .answers button{font-size:2rem}
+  .group svg{width:32px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tank .swimmer{animation:none}
+  .shake{animation:none}
+}
+</style>
+
+<div class="wrap">
+  <a class="back" href="../index.html">← Games</a>
+  <header>
+    <h1>Akuarium Ceria<small>Berhitung dan membaca bersama ikan</small></h1>
+    <div class="stars" aria-label="Jumlah ikan di akuarium"><svg viewBox="0 0 40 28" aria-hidden="true"></svg><span id="fishCount">0</span> ikan</div>
+  </header>
+
+  <p class="voice-note" id="voiceNote" hidden>Perangkat ini belum punya suara Bahasa Indonesia, jadi suara bacaan dimatikan supaya tidak terdengar seperti bahasa Inggris. Bunyi "ting" tetap jalan. Cara menambahkan suara Indonesia: di Android buka Setelan → Bahasa &amp; masukan → Output text-to-speech → Google → Instal data suara → Indonesia. Di iPhone/iPad buka Pengaturan → Aksesibilitas → Konten Lisan → Suara → Indonesia. Setelah itu buka ulang halaman ini.</p>
+  <div class="modes" role="group" aria-label="Pilih mode">
+    <button class="mode" id="mode-math" data-mode="math" aria-pressed="true">Berhitung</button>
+    <button class="mode" id="mode-read" data-mode="read" aria-pressed="false">Membaca</button>
+  </div>
+
+  <div id="mathMode" class="stack">
+  <div class="levels" id="mathLevels" role="group" aria-label="Pilih permainan berhitung">
+    <button id="lv-add5" data-level="add5" aria-pressed="true">Tambah sampai 5</button>
+    <button id="lv-add10" data-level="add10" aria-pressed="false">Tambah sampai 10</button>
+    <button id="lv-sub10" data-level="sub10" aria-pressed="false">Kurang sampai 10</button>
+    <button id="lv-add20" data-level="add20" aria-pressed="false">Tambah sampai 20</button>
+    <button id="lv-sub20" data-level="sub20" aria-pressed="false">Kurang sampai 20</button>
+    <button id="lv-miss" data-level="miss" aria-pressed="false">Angka hilang</button>
+    <button id="lv-mix" data-level="mix" aria-pressed="false">Campur</button>
+  </div>
+
+  <section class="card" id="play">
+    <div class="progress" id="progress"></div>
+    <div class="story" id="story" aria-hidden="true"></div>
+    <div class="equation" id="equation"></div>
+    <p class="hint" id="hint">Hitung ikannya, lalu pilih jawabannya.</p>
+    <div class="answers" id="answers"></div>
+    <div class="row">
+      <button class="tool" id="readBtn">Bacakan soal</button>
+      <button class="tool" id="skipBtn">Soal lain</button>
+      <button class="tool" id="voiceBtn">Suara: Nyala</button>
+    </div>
+  </section>
+
+  <section class="card done-card" id="done" hidden>
+    <h2 id="doneTitle">Hebat, Penjaga Akuarium!</h2>
+    <p id="doneText" style="margin:0;font-weight:700"></p>
+    <div class="move"><b>Waktunya bergerak</b><span id="moveText"></span></div>
+    <button class="big" id="againBtn">Main lagi</button>
+  </section>
+
+  </div>
+
+  <div id="readMode" class="stack" hidden>
+    <div class="levels" id="readLevels" role="group" aria-label="Pilih permainan membaca">
+      <button id="rl-build" data-rlevel="build" aria-pressed="true">Susun suku kata</button>
+      <button id="rl-pick" data-rlevel="pick" aria-pressed="false">Baca lalu pilih gambar</button>
+    </div>
+    <section class="card" id="rplay">
+      <div class="progress" id="rprogress"></div>
+      <div id="rbody" class="rbody"></div>
+      <p class="hint" id="rhint"></p>
+      <div class="row">
+        <button class="tool" id="rreadBtn">Bacakan</button>
+        <button class="tool" id="rskipBtn">Kata lain</button>
+      </div>
+    </section>
+    <section class="card done-card" id="rdone" hidden>
+      <h2>Hebat, Pembaca Akuarium!</h2>
+      <p id="rdoneText" style="margin:0;font-weight:700"></p>
+      <div class="move"><b>Waktunya bergerak</b><span id="rmoveText"></span></div>
+      <button class="big" id="ragainBtn">Main lagi</button>
+    </section>
+  </div>
+
+  <div class="tank" id="tank" aria-label="Akuarium Ceria">
+    <span class="label">Akuarium Ceria</span>
+    <div class="sand"></div>
+  </div>
+  <p class="note">Setiap jawaban benar, satu ikan baru masuk ke akuarium. Satu ronde 5 soal.</p>
+</div>
+
+<script>
+(function(){
+  const COLORS=["#ff8a5c","#ffd166","#4fb286","#f27ab0","#8fb8ff","#ffb347","#b28dff"];
+  const MOVES=[
+    "Lompat seperti kodok 5 kali!",
+    "Berenang di udara seperti ikan, hitung sampai 10.",
+    "Berputar 3 kali, lalu diam seperti patung.",
+    "Jalan menyamping seperti kepiting ke kanan, lalu ke kiri.",
+    "Goyang-goyang seperti ekor ikan 5 kali!",
+    "Jongkok lalu berdiri tinggi seperti ombak, 5 kali.",
+    "Jalan seperti beruang ke ujung ruangan dan kembali."
+  ];
+  const ROUND=5;
+
+  function fish(color, flip){
+    return '<svg viewBox="0 0 40 28" aria-hidden="true"'+(flip?' style="transform:scaleX(-1)"':'')+'>'+
+      '<polygon points="8,14 0,4 0,24" fill="'+color+'"/>'+
+      '<ellipse cx="22" cy="14" rx="15" ry="10" fill="'+color+'"/>'+
+      '<circle cx="30" cy="11" r="3" fill="#ffffff"/><circle cx="31" cy="11" r="1.6" fill="#0b2a3c"/>'+
+      '<path d="M18 8 Q22 14 18 20" stroke="rgba(0,0,0,.18)" stroke-width="2" fill="none"/></svg>';
+  }
+  document.querySelector(".stars svg").outerHTML=fish("#ffd166");
+
+  const $=id=>document.getElementById(id);
+  let level="add5", qIndex=0, current=null, firstTry=true, earned=0;
+  let total=0;
+  try{ total=parseInt(localStorage.getItem("akuarium-ikan")||"0",10)||0; }catch(e){}
+
+  function save(){ try{ localStorage.setItem("akuarium-ikan", String(total)); }catch(e){} }
+  function rnd(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+
+  function makeQ(){
+    let kind=level;
+    if(level==="mix") kind=["add10","sub10","add20","sub20","miss"][rnd(0,4)];
+    let a,b,ans,op,c=null,missing=false;
+    if(kind==="add5"){ a=rnd(1,4); b=rnd(1,5-a); op="+"; ans=a+b; }
+    else if(kind==="add10"){ a=rnd(1,9); b=rnd(1,10-a); op="+"; ans=a+b; }
+    else if(kind==="sub10"){ a=rnd(2,10); b=rnd(1,a-1); op="−"; ans=a-b; }
+    else if(kind==="add20"){ a=rnd(3,15); b=rnd(2,20-a); op="+"; ans=a+b; }
+    else if(kind==="sub20"){ a=rnd(8,20); b=rnd(2,a-1); op="−"; ans=a-b; }
+    else {
+      missing=true;
+      if(Math.random()<.6){ a=rnd(2,12); b=rnd(1,Math.min(8,15-a)); op="+"; c=a+b; }
+      else { a=rnd(5,15); b=rnd(1,Math.min(8,a-1)); op="−"; c=a-b; }
+      ans=b;
+    }
+    const max= kind==="add5"?5 : (kind==="add10"||kind==="sub10")?10 : kind==="miss"?9 : 20;
+    const min= missing?1:0;
+    const opts=new Set([ans]);
+    let guard=0;
+    while(opts.size<3 && guard++<200){
+      const cand=ans+rnd(-3,3);
+      if(cand>=min && cand<=max+1 && cand!==ans) opts.add(cand);
+    }
+    return {a,b,op,ans,c,missing,opts:[...opts].sort(()=>Math.random()-.5),color:COLORS[rnd(0,COLORS.length-1)]};
+  }
+
+  function renderProgress(){
+    $("progress").innerHTML=Array.from({length:ROUND},(_,i)=>
+      '<span class="'+(i<qIndex?"done":i===qIndex?"now":"")+'"></span>').join("");
+  }
+
+  function renderQ(){
+    current=makeQ(); firstTry=true;
+    renderProgress();
+    const q=current;
+    let story="";
+    if(q.missing){
+      story='<div class="group">'+Array(q.a).fill(fish(q.color)).join("")+'</div>'+
+            '<span class="op">'+q.op+'</span><div class="qbox">?</div><span class="op">=</span>'+
+            '<div class="group">'+Array(q.c).fill(fish(COLORS[(COLORS.indexOf(q.color)+3)%COLORS.length])).join("")+'</div>';
+      $("story").innerHTML=story;
+      $("equation").innerHTML=q.a+" "+q.op+" <span class='q'>?</span> = "+q.c;
+      $("hint").className="hint";
+      $("hint").textContent= q.op==="+" ? "Ada "+q.a+" ikan. Datang berapa ikan lagi supaya jadi "+q.c+"?"
+                                        : "Ada "+q.a+" ikan. Berapa yang berenang pergi supaya sisa "+q.c+"?";
+      $("answers").innerHTML=q.opts.map((o,i)=>'<button id="ans-'+i+'" data-v="'+o+'">'+o+'</button>').join("");
+      return;
+    }
+    if(q.op==="+"){
+      story='<div class="group">'+Array(q.a).fill(fish(q.color)).join("")+'</div>'+
+            '<span class="op">+</span>'+
+            '<div class="group">'+Array(q.b).fill(fish(COLORS[(COLORS.indexOf(q.color)+2)%COLORS.length])).join("")+'</div>';
+    } else {
+      let fs="";
+      for(let i=0;i<q.a;i++) fs+= i>=q.a-q.b ? '<span class="gone">'+fish(q.color,true)+'</span>' : fish(q.color);
+      story='<div class="group" style="max-width:300px">'+fs+'</div>';
+    }
+    $("story").innerHTML=story;
+    $("equation").innerHTML=q.a+" "+q.op+" "+q.b+" = <span class='q'>?</span>";
+    $("hint").className="hint";
+    $("hint").textContent= q.op==="+" ? "Ada berapa ikan semuanya?" : q.b+" ikan berenang pergi. Sisa berapa ikan?";
+    $("answers").innerHTML=q.opts.map((o,i)=>'<button id="ans-'+i+'" data-v="'+o+'">'+o+'</button>').join("");
+  }
+
+  let voiceOn=true;
+  try{ voiceOn=localStorage.getItem("akuarium-suara")!=="mati"; }catch(e){}
+  let voiceList=[];
+  function loadVoices(){ try{ voiceList=speechSynthesis.getVoices()||[]; }catch(e){ voiceList=[]; } }
+  try{ loadVoices(); speechSynthesis.addEventListener("voiceschanged",loadVoices); }catch(e){}
+  function pickVoice(){
+    if(!voiceList.length) loadVoices();
+    const norm=v=>(v.lang||"").toLowerCase().replace("_","-");
+    const id=voiceList.filter(v=>norm(v).startsWith("id")||/indonesia/i.test(v.name));
+    if(id.length) return id.find(v=>/damayanti|female|wanita|perempuan/i.test(v.name))||id.find(v=>/google/i.test(v.name))||id[0];
+    const ms=voiceList.filter(v=>norm(v).startsWith("ms")||/malay|melayu/i.test(v.name));
+    return ms[0]||null;
+  }
+  let warned=false;
+  function noVoice(){
+    if(warned) return; warned=true;
+    const n=$("voiceNote"); if(n) n.hidden=false;
+  }
+  function speak(t){
+    if(!voiceOn) return;
+    try{
+      if(!("speechSynthesis" in window)){ noVoice(); return; }
+      speechSynthesis.cancel();
+      const v=pickVoice();
+      if(!v){ noVoice(); return; }
+      const u=new SpeechSynthesisUtterance(t); u.voice=v; u.lang=v.lang||"id-ID";
+      u.rate=1.05; u.pitch=1.6; u.volume=1;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  let actx=null;
+  function chime(notes){
+    try{
+      actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+      const t0=actx.currentTime;
+      notes.forEach((f,i)=>{
+        const o=actx.createOscillator(), g=actx.createGain();
+        o.type="triangle"; o.frequency.value=f;
+        const s=t0+i*0.12;
+        g.gain.setValueAtTime(0.0001,s);
+        g.gain.exponentialRampToValueAtTime(0.25,s+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,s+0.35);
+        o.connect(g).connect(actx.destination); o.start(s); o.stop(s+0.4);
+      });
+    }catch(e){}
+  }
+  function readQ(){
+    const q=current;
+    if(q.missing){
+      speak(q.op==="+" ? "Ada "+q.a+" ikan. Datang berapa ikan lagi, supaya jadi "+q.c+" ikan?"
+                       : "Ada "+q.a+" ikan. Berapa ikan yang berenang pergi, supaya sisa "+q.c+" ikan?");
+      return;
+    }
+    speak(q.op==="+" ? q.a+" ikan, ditambah "+q.b+" ikan. Jadi berapa ikan semuanya?"
+                     : "Ada "+q.a+" ikan. "+q.b+" ikan berenang pergi. Sisa berapa ikan?");
+  }
+
+  function renderTank(){
+    const tank=$("tank");
+    tank.querySelectorAll(".swimmer").forEach(n=>n.remove());
+    const show=Math.min(total,24);
+    for(let i=0;i<show;i++){
+      const d=document.createElement("div");
+      const rev=i%2===1;
+      d.className="swimmer"+(rev?" rev":"");
+      d.style.top=(26+((i*37)%88))+"px";
+      d.style.animationDuration=(9+((i*7)%9))+"s";
+      d.style.animationDelay=(-(i*1.7))+"s";
+      d.innerHTML=fish(COLORS[i%COLORS.length]);
+      tank.appendChild(d);
+    }
+    $("fishCount").textContent=total;
+  }
+
+  $("answers").addEventListener("click",e=>{
+    const btn=e.target.closest("button"); if(!btn||btn.classList.contains("tried")) return;
+    const v=parseInt(btn.dataset.v,10);
+    if(v===current.ans){
+      btn.classList.add("right");
+      const okSpan="<span class='q' style='color:#2f8a5f;border-color:#4fb286'>"+v+"</span>";
+      $("equation").innerHTML= current.missing
+        ? current.a+" "+current.op+" "+okSpan+" = "+current.c
+        : current.a+" "+current.op+" "+current.b+" = "+okSpan;
+      if(current.missing){ const qb=document.querySelector("#story .qbox"); if(qb){ qb.textContent=v; qb.style.borderStyle="solid"; qb.style.borderColor="#4fb286"; qb.style.color="#2f8a5f"; } }
+      $("hint").className="hint";
+      $("hint").textContent= firstTry ? "Betul! Satu ikan baru masuk akuarium." : "Nah, Kamu nemu sendiri! Satu ikan baru masuk.";
+      chime([523,659,784,1047]);
+      setTimeout(()=>speak(firstTry?"Yeay, betul!":"Hore, Kamu nemu sendiri!"),450);
+      total++; earned++; save(); renderTank();
+      $("answers").querySelectorAll("button").forEach(b=>b.disabled=true);
+      setTimeout(next,1300);
+    } else {
+      firstTry=false;
+      btn.classList.add("tried","shake");
+      $("hint").className="hint oops";
+      $("hint").textContent="Hampir! Coba hitung ikannya pelan-pelan, satu per satu.";
+      chime([392,523]);
+      speak("Hampir! Ayo hitung lagi pelan-pelan.");
+    }
+  });
+
+  function next(){
+    qIndex++;
+    if(qIndex>=ROUND){ finish(); return; }
+    renderQ();
+  }
+
+  function finish(){
+    $("play").hidden=true; $("done").hidden=false;
+    $("doneText").textContent="Kamu menyelesaikan "+ROUND+" soal dan menangkap "+earned+" ikan baru. Sekarang akuariumnya punya "+total+" ikan!";
+    const m=MOVES[rnd(0,MOVES.length-1)];
+    $("moveText").textContent=m;
+    chime([523,659,784,1047,1319]);
+    setTimeout(()=>speak("Hore! Hebat, Penjaga Akuarium! Waktunya bergerak. "+m),700);
+  }
+
+  function startRound(){
+    qIndex=0; earned=0;
+    $("done").hidden=true; $("play").hidden=false;
+    renderQ();
+  }
+
+  $("mathLevels").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    level=b.dataset.level;
+    document.querySelectorAll("#mathLevels button").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+    startRound();
+  });
+  $("readBtn").addEventListener("click",readQ);
+  $("skipBtn").addEventListener("click",renderQ);
+  $("againBtn").addEventListener("click",startRound);
+  function voiceLabel(){ $("voiceBtn").textContent= voiceOn ? "Suara: Nyala" : "Suara: Mati"; }
+  $("voiceBtn").addEventListener("click",()=>{
+    voiceOn=!voiceOn;
+    try{ localStorage.setItem("akuarium-suara", voiceOn?"nyala":"mati"); }catch(e){}
+    if(!voiceOn){ try{ speechSynthesis.cancel(); }catch(e){} }
+    voiceLabel();
+  });
+  voiceLabel();
+  try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>{}; }catch(e){}
+
+  /* ---------- Membaca: 2 suku kata (KV-KV) ---------- */
+  const WORDS=[
+    ["bola","bo","la","⚽"],["kuda","ku","da","🐴"],["sapi","sa","pi","🐄"],["mata","ma","ta","👁️"],
+    ["kaki","ka","ki","🦶"],["roti","ro","ti","🍞"],["baju","ba","ju","👕"],["topi","to","pi","🧢"],
+    ["sapu","sa","pu","🧹"],["buku","bu","ku","📖"],["gigi","gi","gi","🦷"],["madu","ma","du","🍯"],
+    ["kopi","ko","pi","☕"],["susu","su","su","🥛"],["nasi","na","si","🍚"],["dadu","da","du","🎲"],
+    ["ratu","ra","tu","👸"],["raja","ra","ja","🤴"],["rusa","ru","sa","🦌"],["sate","sa","te","🍢"],
+    ["hiu","hi","u","🦈"],["mie","mi","e","🍜"],["kue","ku","e","🍰"],["kado","ka","do","🎁"],
+    ["dasi","da","si","👔"],["peri","pe","ri","🧚"],["bayi","ba","yi","👶"],["padi","pa","di","🌾"]
+  ];
+  let rLevel="build", rIndex=0, rCur=null, rFilled=[], rFirst=true, rEarned=0, rLast=[];
+
+  function vowelSwap(s){
+    const vs="aiueo", v=s.slice(-1), cons=s.slice(0,-1);
+    let n; do{ n=vs[rnd(0,4)]; }while(n===v);
+    return cons+n;
+  }
+  function pickWord(){
+    let w, g=0;
+    do{ w=WORDS[rnd(0,WORDS.length-1)]; }while(rLast.includes(w[0]) && g++<50);
+    rLast.push(w[0]); if(rLast.length>10) rLast.shift();
+    return {word:w[0], syl:[w[1],w[2]], pic:w[3]};
+  }
+  function rProgress(){
+    $("rprogress").innerHTML=Array.from({length:ROUND},(_,i)=>
+      '<span class="'+(i<rIndex?"done":i===rIndex?"now":"")+'"></span>').join("");
+  }
+  function renderR(){
+    rCur=pickWord(); rFilled=[]; rFirst=true;
+    rProgress();
+    $("rhint").className="hint";
+    if(rLevel==="build"){
+      const tiles=[...rCur.syl]; let g=0;
+      while(tiles.length<4 && g++<60){
+        const d= Math.random()<.6 ? vowelSwap(rCur.syl[rnd(0,1)]) : WORDS[rnd(0,WORDS.length-1)][rnd(1,2)];
+        if(!tiles.includes(d)) tiles.push(d);
+      }
+      tiles.sort(()=>Math.random()-.5);
+      $("rbody").innerHTML='<div class="pic" aria-hidden="true">'+rCur.pic+'</div>'+
+        '<div class="slots"><div class="slot" id="slot0"></div><div class="slot" id="slot1"></div></div>'+
+        '<div class="tiles">'+tiles.map((t,i)=>'<button class="tile" id="tile-'+i+'" data-s="'+t+'">'+t+'</button>').join("")+'</div>';
+      $("rhint").textContent="Gambar apa ini? Pilih suku katanya berurutan.";
+    } else {
+      const choices=[rCur]; let g=0;
+      while(choices.length<3 && g++<60){
+        const w=WORDS[rnd(0,WORDS.length-1)];
+        if(!choices.some(c=>c.word===w[0])) choices.push({word:w[0],pic:w[3]});
+      }
+      choices.sort(()=>Math.random()-.5);
+      $("rbody").innerHTML='<div class="word">'+rCur.syl.map((s,i)=>'<button class="syl" id="syl-'+i+'" data-s="'+s+'">'+s+'</button>').join('<span class="dash">-</span>')+'</div>'+
+        '<div class="pics">'+choices.map((c,i)=>'<button class="picbtn" id="pic-'+i+'" data-w="'+c.word+'" aria-label="Gambar '+(i+1)+'">'+c.pic+'</button>').join("")+'</div>';
+      $("rhint").textContent="Baca katanya, lalu pilih gambar yang cocok.";
+    }
+  }
+  function rOops(msg, say){
+    rFirst=false;
+    $("rhint").className="hint oops"; $("rhint").textContent=msg;
+    chime([392,523]); speak(say||msg);
+  }
+  function rWin(){
+    chime([523,659,784,1047]);
+    setTimeout(()=>speak((rFirst?"Yeay! ":"Hore, Kamu nemu sendiri! ")+rCur.word+"!"),450);
+    $("rhint").className="hint";
+    $("rhint").textContent=(rFirst?"Betul! ":"Kamu nemu sendiri! ")+rCur.syl.join("-")+" = "+rCur.word+". Satu ikan baru masuk!";
+    total++; rEarned++; save(); renderTank();
+    $("rbody").querySelectorAll("button").forEach(b=>b.disabled=true);
+    setTimeout(rNext,1700);
+  }
+  function checkBuild(){
+    const got=rFilled.map(t=>t.dataset.s).join("");
+    if(got===rCur.word){
+      document.querySelectorAll(".slot").forEach(s=>s.classList.add("ok"));
+      rWin();
+    } else {
+      rOops("Hampir! Dengar lagi: "+rCur.syl.join("... "), "Hampir! Dengar lagi. "+rCur.syl.join(". "));
+      const sl=document.querySelector(".slots"); sl.classList.add("shake");
+      setTimeout(()=>{
+        rFilled.forEach(t=>{ t.disabled=false; t.classList.remove("used"); });
+        rFilled=[]; $("slot0").textContent=""; $("slot1").textContent="";
+        sl.classList.remove("shake");
+      },1000);
+    }
+  }
+  $("rbody").addEventListener("click",e=>{
+    const syl=e.target.closest(".syl"), tile=e.target.closest(".tile"), pb=e.target.closest(".picbtn");
+    if(syl && !syl.disabled){ speak(syl.dataset.s); return; }
+    if(tile && !tile.disabled && rFilled.length<2){
+      speak(tile.dataset.s);
+      rFilled.push(tile); tile.disabled=true; tile.classList.add("used");
+      $("slot"+(rFilled.length-1)).textContent=tile.dataset.s;
+      if(rFilled.length===2) setTimeout(checkBuild,400);
+      return;
+    }
+    if(pb && !pb.disabled){
+      if(pb.dataset.w===rCur.word){ pb.classList.add("right"); rWin(); }
+      else { pb.disabled=true; pb.classList.add("tried","shake"); rOops("Hampir! Ketuk suku katanya satu per satu, lalu baca lagi."); }
+    }
+  });
+  function rNext(){ rIndex++; if(rIndex>=ROUND){ rFinish(); return; } renderR(); }
+  function rFinish(){
+    $("rplay").hidden=true; $("rdone").hidden=false;
+    $("rdoneText").textContent="Kamu membaca "+ROUND+" kata dan menangkap "+rEarned+" ikan baru. Sekarang akuariumnya punya "+total+" ikan!";
+    const m=MOVES[rnd(0,MOVES.length-1)];
+    $("rmoveText").textContent=m;
+    chime([523,659,784,1047,1319]);
+    setTimeout(()=>speak("Hore! Hebat, Pembaca Akuarium! Waktunya bergerak. "+m),700);
+  }
+  function rStart(){ rIndex=0; rEarned=0; $("rdone").hidden=true; $("rplay").hidden=false; renderR(); }
+
+  $("readLevels").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    rLevel=b.dataset.rlevel;
+    document.querySelectorAll("#readLevels button").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+    rStart();
+  });
+  $("rreadBtn").addEventListener("click",()=>{
+    if(!rCur) return;
+    speak(rLevel==="build" ? "Gambar apa ini? "+rCur.syl.join(". ") : "Baca katanya, lalu pilih gambar yang cocok.");
+  });
+  $("rskipBtn").addEventListener("click",renderR);
+  $("ragainBtn").addEventListener("click",rStart);
+
+  document.querySelector(".modes").addEventListener("click",e=>{
+    const b=e.target.closest(".mode"); if(!b) return;
+    const m=b.dataset.mode;
+    document.querySelectorAll(".mode").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+    $("mathMode").hidden= m!=="math";
+    $("readMode").hidden= m!=="read";
+    try{ speechSynthesis.cancel(); }catch(e){}
+    if(m==="read" && !rCur) rStart();
+  });
+
+  renderTank();
+  startRound();
+})();
+</script>
+
+</body></html>
