@@ -278,3 +278,6 @@ h2.section::before { content: "// "; color: var(--teal-deep); }
 @keyframes peek-blink { 0%, 92%, 100% { transform: scaleY(1); } 94%, 96% { transform: scaleY(.15); } }
 @media (max-width: 560px) { .peek { width: 80px; height: 48px; bottom: calc(100% - 10px); } .term-wrap { margin-top: 36px; } }
 @media (prefers-reduced-motion: reduce) { .peek, .peek-eyes { animation: none; } }
+
+/* home: the name is the page's h1, styled like terminal output */
+.whoami-name { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.65; color: var(--fg); }
