@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello, world: why an engineer writes — Signal &amp; Noise</title>
+<meta name="description" content="Shipping teaches you things you don't really learn until you write them down.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<!-- TEMPLATE: copy this file to make a new post, then add it to blog/index.html -->
+<nav class="nav">
+  <a class="brand" href="../../index.html">~/reslys<span class="cursor"></span></a>
+  <ul>
+    <li><a href="../../index.html">home</a></li>
+    <li><a href="../index.html" aria-current="page">blog</a></li>
+    <li><a href="../../arduino/index.html">arduino-lab</a></li>
+  </ul>
+</nav>
+
+<main class="wrap narrow">
+  <article>
+    <header class="article-head">
+      <h1>Hello, world: why an engineer writes</h1>
+      <p class="sub">Shipping teaches you things you don't really learn until you write them down.</p>
+      <div class="byline">
+        <div class="avatar">RS</div>
+        <div><strong>Resly Suniar</strong>Nov 28, 2026 · 4 min read</div>
+      </div>
+    </header>
+
+    <div class="prose">
+      <p>Every engineer has a folder of half-finished notes: post-mortems that never got shared, sketches of systems that almost shipped, small lessons learned the hard way. This blog is where mine go to finally see daylight.</p>
+
+      <h2>Why bother?</h2>
+      <p>Design is about making decisions under constraints. Writing makes you put those decisions in order and defend them, which is the same thing a good design review does.</p>
+
+      <blockquote>If you can't explain the trade-off, you haven't made one. You've just guessed.</blockquote>
+
+      <h2>What to expect</h2>
+      <ul>
+        <li><strong>Engineering:</strong> systems, tooling, and lessons from production.</li>
+        <li><strong>Design:</strong> process, reviews, and the craft of getting the details right.</li>
+        <li><strong>Arduino &amp; family:</strong> my son and I building things, and breaking them.</li>
+      </ul>
+
+      <p>And yes, sometimes there will be code:</p>
+<pre><code>void loop() {
+  writeSomething();
+  shipIt();
+  learn();   // repeat forever
+}</code></pre>
+
+      <p>Thanks for reading. If this sounds like your kind of thing, subscribe below and I'll send new posts straight to your inbox.</p>
+    </div>
+
+    <section class="end-sub">
+      <h3>Subscribe to Signal &amp; Noise</h3>
+      <p>New essays on design, engineering, and tinkering. Free.</p>
+      <form class="subscribe" action="#" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✔ Subscribed';">
+        <input type="email" placeholder="you@example.com" required aria-label="Email address">
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+    </section>
+
+    <p style="text-align:center"><a href="../index.html">← all posts</a></p>
+  </article>
+</main>
+
+<footer class="site">© 2026 Resly Suniar</footer>
+</body>
+</html>

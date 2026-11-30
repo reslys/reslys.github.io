@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal &amp; Noise — Resly Suniar's blog</title>
+<meta name="description" content="Essays on design, engineering, and building things with my kid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="../index.html">~/reslys<span class="cursor"></span></a>
+  <ul>
+    <li><a href="../index.html">home</a></li>
+    <li><a href="index.html" aria-current="page">blog</a></li>
+    <li><a href="../arduino/index.html">arduino-lab</a></li>
+  </ul>
+</nav>
+
+<main class="wrap narrow">
+  <header class="pub-header">
+    <div class="pub-logo">&gt;_</div>
+    <!-- EDIT: name your publication -->
+    <h1>Signal &amp; Noise</h1>
+    <p>Notes from a senior design engineer on the web, craft, and building robots on the kitchen table with my son.</p>
+    <!-- To make this work, point the form at Buttondown, ConvertKit, or Substack (see README) -->
+    <form class="subscribe" action="#" onsubmit="event.preventDefault(); this.nextElementSibling.textContent='✔ Thanks! (connect a newsletter service to make this real)';">
+      <input type="email" placeholder="you@example.com" required aria-label="Email address">
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+    <div class="sub-note">No spam. New posts roughly twice a month. Unsubscribe anytime.</div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="active" data-filter="all">All posts</button>
+    <button data-filter="engineering">Engineering</button>
+    <button data-filter="design">Design</button>
+    <button data-filter="arduino">Arduino &amp; family</button>
+  </div>
+
+  <ul class="post-list" id="posts">
+    <li class="post-item" data-tag="design">
+      <div>
+        <a class="title-link" href="posts/hello-world.html"><h2>Hello, world: why an engineer writes</h2></a>
+        <p class="sub">Shipping teaches you things you don't really learn until you write them down.</p>
+        <div class="meta">Nov 28, 2026 · 4 min read · Design</div>
+      </div>
+      <div class="thumb"><pre>printf(
+ "hello,
+  world");</pre></div>
+    </li>
+    <li class="post-item" data-tag="engineering">
+      <div>
+        <a class="title-link" href="posts/hello-world.html"><h2>What hardware taught me about software</h2></a>
+        <p class="sub">You can't hotfix a circuit board. Here's how that changed the way I write code.</p>
+        <div class="meta">Nov 14, 2026 · 7 min read · Engineering</div>
+      </div>
+      <div class="thumb"><pre>[ PCB ]
+ ─┬─┬─
+  ⏚ ⏚</pre></div>
+    </li>
+    <li class="post-item" data-tag="arduino">
+      <div>
+        <a class="title-link" href="../arduino/index.html"><h2>Teaching my son to debug</h2></a>
+        <p class="sub">The LED didn't blink. Here's what happened in the 40 minutes after that.</p>
+        <div class="meta">Oct 30, 2026 · 5 min read · Arduino &amp; family</div>
+      </div>
+      <div class="thumb"><pre>  ( • )
+ LED_BUILTIN
+ HIGH / LOW</pre></div>
+    </li>
+    <li class="post-item" data-tag="design">
+      <div>
+        <a class="title-link" href="posts/hello-world.html"><h2>The design review checklist I actually use</h2></a>
+        <p class="sub">Twelve questions that catch most problems before they get expensive.</p>
+        <div class="meta">Oct 12, 2026 · 6 min read · Design</div>
+      </div>
+      <div class="thumb"><pre>[x] why
+[x] who
+[ ] edge</pre></div>
+    </li>
+  </ul>
+</main>
+
+<footer class="site">© <span id="yr"></span> Resly Suniar · <a href="../index.html">home</a></footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("active", x === b));
+    const f = b.dataset.filter;
+    document.querySelectorAll("#posts .post-item").forEach(p => p.style.display = (f === "all" || p.dataset.tag === f) ? "" : "none");
+  }));
+</script>
+</body>
+</html>

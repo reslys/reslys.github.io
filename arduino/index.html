@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mom &amp; Son Arduino Lab</title>
+<meta name="description" content="A mother and son Arduino journey: every build, bug, and blinking LED.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="../index.html">~/reslys<span class="cursor"></span></a>
+  <ul>
+    <li><a href="../index.html">home</a></li>
+    <li><a href="../blog/index.html">blog</a></li>
+    <li><a href="index.html" aria-current="page">arduino-lab</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <section class="hero-lab">
+    <div>
+      <p class="c-muted" style="margin:0 0 8px">$ cd ~/arduino-lab &amp;&amp; cat README.md</p>
+      <h1>Mom <span>&amp;</span> Son<br>Arduino Lab</h1>
+      <!-- EDIT: your son's name/age, how it started -->
+      <p>It started with one blinking LED on the kitchen table. Now it's a weekend habit: my son and I pick a project, wire it up, break it, debug it, and log it here. He does the ideas and the soldering (supervised!). I do the "have you checked the ground wire?"</p>
+      <div class="stats">
+        <div class="stat"><b>04</b><span>builds shipped</span></div>
+        <div class="stat"><b>37</b><span>LEDs harmed</span></div>
+        <div class="stat"><b>∞</b><span>"why?" questions</span></div>
+      </div>
+    </div>
+    <div class="board term" aria-hidden="true">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">uno.svg</span></div>
+      <svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="280" height="170" rx="10" fill="#0b4f4a" stroke="#2dd4bf" stroke-width="1.5"/>
+        <rect x="34" y="34" width="210" height="14" rx="2" fill="#062c29" stroke="#14b8a6"/>
+        <g fill="#2dd4bf">
+          <circle cx="44" cy="41" r="2"/><circle cx="58" cy="41" r="2"/><circle cx="72" cy="41" r="2"/><circle cx="86" cy="41" r="2"/><circle cx="100" cy="41" r="2"/><circle cx="114" cy="41" r="2"/><circle cx="128" cy="41" r="2"/><circle cx="142" cy="41" r="2"/><circle cx="156" cy="41" r="2"/><circle cx="170" cy="41" r="2"/><circle cx="184" cy="41" r="2"/><circle cx="198" cy="41" r="2"/><circle cx="212" cy="41" r="2"/><circle cx="226" cy="41" r="2"/>
+        </g>
+        <rect x="120" y="90" width="90" height="50" rx="3" fill="#031a18" stroke="#14b8a6"/>
+        <text x="165" y="120" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">ATmega328P</text>
+        <rect x="6" y="70" width="36" height="34" rx="3" fill="#94a3b8"/>
+        <rect x="8" y="130" width="30" height="36" rx="4" fill="#1e293b"/>
+        <rect x="80" y="160" width="180" height="14" rx="2" fill="#062c29" stroke="#14b8a6"/>
+        <circle class="led-blink" cx="260" cy="70" r="6" fill="#fbbf24"/>
+        <circle cx="260" cy="70" r="12" fill="#fbbf24" opacity=".15" class="led-blink"/>
+        <text x="260" y="95" fill="#8fb3af" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">L13</text>
+        <circle cx="275" cy="160" r="8" fill="#334155" stroke="#94a3b8"/>
+      </svg>
+    </div>
+  </section>
+
+  <h2 class="section">build log</h2>
+
+  <!-- TEMPLATE: copy an <li class="tl-item"> block to add a new build -->
+  <ol class="timeline">
+    <li class="tl-item next">
+      <div class="build">
+        <div class="build-head">
+          <h3><small>#005</small>Obstacle-avoiding robot car</h3>
+          <span class="level" title="difficulty">★★★★☆</span>
+        </div>
+        <p><span class="c-amber">status: in progress</span>. Two DC motors, an L298N driver, and the ultrasonic sensor from build #004. The goal: drive around the living room without hitting the cat.</p>
+        <div class="parts"><span>Arduino Uno</span><span>L298N</span><span>2× DC motor</span><span>HC-SR04</span><span>9V battery</span></div>
+      </div>
+    </li>
+
+    <li class="tl-item">
+      <div class="build">
+        <div class="build-head">
+          <h3><small>#004</small>Ultrasonic "how far is it?" meter</h3>
+          <span class="level">★★★☆☆</span>
+        </div>
+        <p class="c-muted" style="margin:4px 0 0;font-size:13px">Nov 2026 · 2 weekends</p>
+        <p>An HC-SR04 measures distance and the serial monitor prints it. Then we added a buzzer that beeps faster as you get closer, like a car's parking sensor.</p>
+        <div class="kid-quote">it's like a bat but it's a robot</div>
+        <div class="parts"><span>HC-SR04</span><span>piezo buzzer</span><span>jumper wires</span></div>
+        <details>
+          <summary>view sketch.ino</summary>
+<pre>const int TRIG = 9, ECHO = 10, BUZZ = 8;
+
+void setup() {
+  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);
+  pinMode(BUZZ, OUTPUT); Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long cm = pulseIn(ECHO, HIGH) * 0.034 / 2;
+  Serial.println(cm);
+  if (cm &lt; 50) { tone(BUZZ, 1000, 50); delay(cm * 8); }
+}</pre>
+        </details>
+      </div>
+    </li>
+
+    <li class="tl-item">
+      <div class="build">
+        <div class="build-head">
+          <h3><small>#003</small>Night-light that turns on in the dark</h3>
+          <span class="level">★★☆☆☆</span>
+        </div>
+        <p class="c-muted" style="margin:4px 0 0;font-size:13px">Oct 2026 · 1 afternoon</p>
+        <p>A photoresistor reads the light level and an LED fades in when the room gets dark. It's his first "real" invention, and it lives on his bedside table now.</p>
+        <div class="kid-quote">I made a thing that actually works in my room</div>
+        <div class="parts"><span>LDR</span><span>10kΩ resistor</span><span>LED</span><span>220Ω resistor</span></div>
+      </div>
+    </li>
+
+    <li class="tl-item">
+      <div class="build">
+        <div class="build-head">
+          <h3><small>#002</small>Traffic light</h3>
+          <span class="level">★★☆☆☆</span>
+        </div>
+        <p class="c-muted" style="margin:4px 0 0;font-size:13px">Sep 2026 · 1 afternoon</p>
+        <p>Red, yellow, and green LEDs on a breadboard. Lesson learned: LEDs have a direction, and a resistor is not optional.</p>
+        <div class="kid-quote">the yellow one was backwards. I fixed it.</div>
+        <div class="parts"><span>3× LED</span><span>3× 220Ω</span><span>breadboard</span></div>
+      </div>
+    </li>
+
+    <li class="tl-item">
+      <div class="build">
+        <div class="build-head">
+          <h3><small>#001</small>Hello, Blink</h3>
+          <span class="level">★☆☆☆☆</span>
+        </div>
+        <p class="c-muted" style="margin:4px 0 0;font-size:13px">Aug 2026 · day one</p>
+        <p>Every journey starts here. We plugged in the Uno, uploaded <code>Blink</code>, and watched pin 13 flash. Then he changed the delay to 50ms and called it "disco mode."</p>
+        <div class="kid-quote">can we make it go faster?</div>
+        <details>
+          <summary>view sketch.ino</summary>
+<pre>void setup() { pinMode(LED_BUILTIN, OUTPUT); }
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH); delay(50);  // disco mode
+  digitalWrite(LED_BUILTIN, LOW);  delay(50);
+}</pre>
+        </details>
+      </div>
+    </li>
+  </ol>
+
+  <h2 class="section">what we've learned</h2>
+  <div class="grid">
+    <div class="card"><h3>🔌 Check the ground first</h3><p>About 80% of our "it doesn't work" moments were a loose GND wire.</p></div>
+    <div class="card"><h3>🧠 Let him drive</h3><p>He learns more by debugging his own mistakes than by watching me do it right.</p></div>
+    <div class="card"><h3>📓 Log everything</h3><p>This page is our lab notebook. Writing it down is part of the build.</p></div>
+  </div>
+</main>
+
+<footer class="site">© <span id="yr"></span> Resly Suniar &amp; Jr. · <a href="../blog/index.html">read the blog</a></footer>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
