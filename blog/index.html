@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signal &amp; Noise — Resly Suniar's blog</title>
-<meta name="description" content="Essays on design, engineering, and building things with my kid.">
+<meta name="description" content="Articles by Resly Suniar on visual regression testing, CSS, and life as a design engineer at Blibli.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resly Suniar">
 <meta property="og:title" content="Signal &amp; Noise — Resly Suniar&#x27;s blog">
-<meta property="og:description" content="Essays on design, engineering, and building things with my kid.">
+<meta property="og:description" content="Articles by Resly Suniar on visual regression testing, CSS, and life as a design engineer at Blibli.">
 <meta property="og:url" content="https://reslys.com/blog/">
 <meta property="og:image" content="https://reslys.com/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -39,64 +39,59 @@
 <main class="wrap narrow">
   <header class="pub-header">
     <div class="pub-logo">&gt;_</div>
-    <!-- EDIT: name your publication -->
     <h1>Signal &amp; Noise</h1>
-    <p>Notes from a senior design engineer on the web, craft, and building robots on the kitchen table with my son.</p>
-    <!-- To make this work, point the form at Buttondown, ConvertKit, or Substack (see README) -->
-    <form class="subscribe" action="#" onsubmit="event.preventDefault(); this.nextElementSibling.textContent='✔ Thanks! (connect a newsletter service to make this real)';">
-      <input type="email" placeholder="you@example.com" required aria-label="Email address">
-      <button class="btn" type="submit">Subscribe</button>
-    </form>
-    <div class="sub-note">No spam. New posts roughly twice a month. Unsubscribe anytime.</div>
+    <p>Notes from a senior design engineer on the web, testing, and the craft of building interfaces.</p>
+    <a class="btn" href="https://reslys.medium.com/" target="_blank" rel="noopener">Follow on Medium ↗</a>
+    <div class="sub-note">Articles are published on Medium. Click any post to read it there.</div>
   </header>
 
   <div class="tabs" role="tablist">
     <button class="active" data-filter="all">All posts</button>
-    <button data-filter="engineering">Engineering</button>
-    <button data-filter="design">Design</button>
-    <button data-filter="arduino">Arduino &amp; family</button>
+    <button data-filter="testing">Testing</button>
+    <button data-filter="css">CSS</button>
+    <button data-filter="career">Career</button>
   </div>
 
   <ul class="post-list" id="posts">
-    <li class="post-item" data-tag="design">
+    <li class="post-item" data-tag="testing">
       <div>
-        <a class="title-link" href="posts/hello-world.html"><h2>Hello, world: why an engineer writes</h2></a>
-        <p class="sub">Shipping teaches you things you don't really learn until you write them down.</p>
-        <div class="meta">Nov 28, 2026 · 4 min read · Design</div>
+        <a class="title-link" href="https://medium.com/bliblidotcom-techblog/automated-visual-regression-testing-with-playwright-uncover-hidden-design-flaws-68d31f837cc1" target="_blank" rel="noopener"><h2>Automated Visual Regression Testing with Playwright: Uncover Hidden Design Flaws</h2></a>
+        <p class="sub">How we automated visual regression testing at Blibli with Playwright, catching layout and design bugs before users do.</p>
+        <div class="meta"><time datetime="2024-01-09">Jan 9, 2024</time> · 4 min read · Testing · Blibli Tech Blog ↗</div>
       </div>
-      <div class="thumb"><pre>printf(
- "hello,
-  world");</pre></div>
+      <div class="thumb"><pre>[ base ]
+[ diff ]
+  ✓ 0px</pre></div>
     </li>
-    <li class="post-item" data-tag="engineering">
+    <li class="post-item" data-tag="career">
       <div>
-        <a class="title-link" href="posts/hello-world.html"><h2>What hardware taught me about software</h2></a>
-        <p class="sub">You can't hotfix a circuit board. Here's how that changed the way I write code.</p>
-        <div class="meta">Nov 14, 2026 · 7 min read · Engineering</div>
+        <a class="title-link" href="https://medium.com/bliblidotcom-techblog/https-medium-com-reslys-first-6-months-at-blibli-com-73b4c7895272" target="_blank" rel="noopener"><h2>First 6 months at Blibli.com</h2></a>
+        <p class="sub">From UI engineer to Associate R&amp;D Engineer: my first project (a Harbolnas 11.11 promo on a tight deadline), the team, and what I learned.</p>
+        <div class="meta"><time datetime="2019-05-23">May 23, 2019</time> · 7 min read · Career · Blibli Tech Blog ↗</div>
       </div>
-      <div class="thumb"><pre>[ PCB ]
- ─┬─┬─
-  ⏚ ⏚</pre></div>
+      <div class="thumb"><pre>  11.11
+ HARBOLNAS
+  6 mo ✓</pre></div>
     </li>
-    <li class="post-item" data-tag="arduino">
+    <li class="post-item" data-tag="css">
       <div>
-        <a class="title-link" href="../arduino/index.html"><h2>Teaching my son to debug</h2></a>
-        <p class="sub">The LED didn't blink. Here's what happened in the 40 minutes after that.</p>
-        <div class="meta">Oct 30, 2026 · 5 min read · Arduino &amp; family</div>
+        <a class="title-link" href="https://reslys.medium.com/one-of-new-css-feature-g-r-i-d-4440738be149" target="_blank" rel="noopener"><h2>One of new CSS feature, G-R-I-D</h2></a>
+        <p class="sub">Flexbox lays things out in one dimension, CSS Grid in two. A friendly intro to the newest contender for best layout system.</p>
+        <div class="meta"><time datetime="2017-05-23">May 23, 2017</time> · 3 min read · CSS ↗</div>
       </div>
-      <div class="thumb"><pre>  ( • )
- LED_BUILTIN
- HIGH / LOW</pre></div>
+      <div class="thumb"><pre>┌─┬─┬─┐
+├─┼─┼─┤
+└─┴─┴─┘</pre></div>
     </li>
-    <li class="post-item" data-tag="design">
+    <li class="post-item" data-tag="css">
       <div>
-        <a class="title-link" href="posts/hello-world.html"><h2>The design review checklist I actually use</h2></a>
-        <p class="sub">Twelve questions that catch most problems before they get expensive.</p>
-        <div class="meta">Oct 12, 2026 · 6 min read · Design</div>
+        <a class="title-link" href="https://reslys.medium.com/one-does-not-simply-migrate-from-css-to-scss-681ffa4c92f9" target="_blank" rel="noopener"><h2>One does not simply migrate from CSS to SCSS</h2></a>
+        <p class="sub">How the Kudo front-end team tamed a growing, repetitive stylesheet by moving to SCSS. Written in Bahasa Indonesia.</p>
+        <div class="meta"><time datetime="2017-04-13">Apr 13, 2017</time> · 5 min read · CSS · Bahasa Indonesia ↗</div>
       </div>
-      <div class="thumb"><pre>[x] why
-[x] who
-[ ] edge</pre></div>
+      <div class="thumb"><pre>.css
+  ↓
+.scss</pre></div>
     </li>
   </ul>
 </main>
