@@ -51,7 +51,7 @@
 
   window.hello = function () {
     const facts = [
-      "My son my son and I build Arduino projects together. Our lab notebook lives at /arduino.",
+      "Before Blibli, I built kudo.co.id and animated Three.js pages at Xtremax.",
       "No images on the home page: the banner is plain text and the pixel girl is 20×12 SVG squares.",
       "Try the terminal at the bottom of the home page: type  sudo hire-me",
       "Akuarium Ceria (/games) was made so my son could practise counting and reading with fish.",
