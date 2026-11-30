@@ -252,9 +252,9 @@ h1 small{display:block;font-family:var(--body);font-size:.8rem;font-weight:600;c
   const $=id=>document.getElementById(id);
   let level="add5", qIndex=0, current=null, firstTry=true, earned=0;
   let total=0;
-  try{ total=parseInt(localStorage.getItem("akuarium-ikan")||"0",10)||0; }catch(e){}
+  try{ total=parseInt(localStorage.getItem("akuarium-ceria-ikan")||"0",10)||0; }catch(e){}
 
-  function save(){ try{ localStorage.setItem("akuarium-ikan", String(total)); }catch(e){} }
+  function save(){ try{ localStorage.setItem("akuarium-ceria-ikan", String(total)); }catch(e){} }
   function rnd(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
 
   function makeQ(){
@@ -322,7 +322,7 @@ h1 small{display:block;font-family:var(--body);font-size:.8rem;font-weight:600;c
   }
 
   let voiceOn=true;
-  try{ voiceOn=localStorage.getItem("akuarium-suara")!=="mati"; }catch(e){}
+  try{ voiceOn=localStorage.getItem("akuarium-ceria-suara")!=="mati"; }catch(e){}
   let voiceList=[];
   function loadVoices(){ try{ voiceList=speechSynthesis.getVoices()||[]; }catch(e){ voiceList=[]; } }
   try{ loadVoices(); speechSynthesis.addEventListener("voiceschanged",loadVoices); }catch(e){}
@@ -455,7 +455,7 @@ h1 small{display:block;font-family:var(--body);font-size:.8rem;font-weight:600;c
   function voiceLabel(){ $("voiceBtn").textContent= voiceOn ? "Suara: Nyala" : "Suara: Mati"; }
   $("voiceBtn").addEventListener("click",()=>{
     voiceOn=!voiceOn;
-    try{ localStorage.setItem("akuarium-suara", voiceOn?"nyala":"mati"); }catch(e){}
+    try{ localStorage.setItem("akuarium-ceria-suara", voiceOn?"nyala":"mati"); }catch(e){}
     if(!voiceOn){ try{ speechSynthesis.cancel(); }catch(e){} }
     voiceLabel();
   });
